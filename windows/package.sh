@@ -1,7 +1,7 @@
 #!/bin/sh
 # Build a standalone Windows bundle of the installed qalculate-gtk and an NSIS installer.
 # Run in an MSYS2 UCRT64 shell from the repository root, after "make install" (prefix /ucrt64).
-# Output: $OUT/Qalculate (bundle) and $OUT/Qalculate-<version>-win11-setup.exe (OUT defaults to windows/dist)
+# Output: $OUT/Qalculate (bundle) and $OUT/Qalculate-<version>-setup.exe (OUT defaults to windows/dist)
 set -e
 
 P=/ucrt64
@@ -31,4 +31,4 @@ for f in "$D"/bin/*.exe "$D"/lib/gdk-pixbuf-2.0/2.10.0/loaders/*.dll; do
 	ldd "$f" | awk '{print $3}' | grep -i "^$P/bin/" || true
 done | sort -u | while read -r dll; do cp -n "$dll" "$D/bin/"; done
 
-makensis -NOCD -DVERSION="$VERSION" -DSRCDIR="$D" -DOUTFILE="$OUT/Qalculate-$VERSION-win11-setup.exe" windows/installer.nsi
+makensis -NOCD -DVERSION="$VERSION" -DSRCDIR="$D" -DOUTFILE="$OUT/Qalculate-$VERSION-setup.exe" windows/installer.nsi

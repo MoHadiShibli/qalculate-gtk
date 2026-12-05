@@ -1,10 +1,10 @@
-; NSIS installer for the Windows 11 build of Qalculate! (GTK UI). Built by windows/package.sh.
+; NSIS installer for the Windows build of Qalculate! (GTK UI). Built by windows/package.sh.
 Unicode true
 !include "MUI2.nsh"
 
-Name "Qalculate! (Windows 11)"
+Name "Qalculate!"
 OutFile "${OUTFILE}"
-InstallDir "$LOCALAPPDATA\Programs\Qalculate-Win11"
+InstallDir "$LOCALAPPDATA\Programs\Qalculate"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
 
@@ -25,8 +25,8 @@ Section "Install"
 	SetOutPath "$INSTDIR"
 	File /r "${SRCDIR}\*.*"
 	WriteUninstaller "$INSTDIR\uninstall.exe"
-	CreateShortcut "$SMPROGRAMS\Qalculate! (Windows 11).lnk" "$INSTDIR\bin\qalculate-gtk.exe"
-	WriteRegStr HKCU "${UNINST_KEY}" "DisplayName" "Qalculate! (Windows 11)"
+	CreateShortcut "$SMPROGRAMS\Qalculate!.lnk" "$INSTDIR\bin\qalculate-gtk.exe"
+	WriteRegStr HKCU "${UNINST_KEY}" "DisplayName" "Qalculate!"
 	WriteRegStr HKCU "${UNINST_KEY}" "DisplayVersion" "${VERSION}"
 	WriteRegStr HKCU "${UNINST_KEY}" "Publisher" "Qalculate! fork"
 	WriteRegStr HKCU "${UNINST_KEY}" "DisplayIcon" "$INSTDIR\bin\qalculate-gtk.exe"
@@ -36,7 +36,7 @@ Section "Install"
 SectionEnd
 
 Section "Uninstall"
-	Delete "$SMPROGRAMS\Qalculate! (Windows 11).lnk"
+	Delete "$SMPROGRAMS\Qalculate!.lnk"
 	RMDir /r "$INSTDIR"
 	DeleteRegKey HKCU "${UNINST_KEY}"
 SectionEnd

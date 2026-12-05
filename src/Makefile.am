@@ -92,7 +92,10 @@ qalculate_gtk_LDADD += $(GTK_MAC_LIBS)
 endif
 
 if PLATFORM_WIN32
-qalculate_gtk_LDADD += -ldwmapi
+qalculate_gtk_LDADD += winicon.o -ldwmapi
+qalculate_gtk_DEPENDENCIES = winicon.o
+winicon.o : $(srcdir)/winicon.rc $(top_srcdir)/data/icons/qalculate.ico
+	windres -I$(top_srcdir)/data/icons -o $@ $(srcdir)/winicon.rc
 endif
 
 if ENABLE_SEARCH_PROVIDER
@@ -128,5 +131,8 @@ io.github.Qalculate.SearchProvider.service: Makefile
 
 endif
 
+
+CLEANFILES = winicon.o
+EXTRA_DIST = winicon.rc
 
 DISTCLEANFILES = $(nodist_qalculate_gtk_SOURCES) $(nodist_qalculate_search_provider_SOURCES) $(dbusservice_DATA)

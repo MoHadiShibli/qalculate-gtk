@@ -1,0 +1,2 @@
+// Program icon; resource 100 is also used for the system tray icon (mainwindow.cc)
+100 ICON "qalculate.ico"
