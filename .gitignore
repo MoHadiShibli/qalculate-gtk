@@ -34,3 +34,5 @@ stamp-h1
 lokalize-scripts/
 main.lqa
 qalculate-gtk.lokalize
+
+/windows/dist/
