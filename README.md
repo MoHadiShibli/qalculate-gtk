@@ -1,3 +1,55 @@
+# Qalculate! GTK UI — Windows 11 edition
+
+This fork of [Qalculate! GTK UI](https://github.com/Qalculate/qalculate-gtk) gives the Windows version a native Windows 11 look while keeping the calculator, its layout and every feature unchanged.
+
+**[Download the installer](https://github.com/MoHadiShibli/qalculate-gtk/releases/latest)** (per-user install, no admin rights needed).
+
+| Dark mode | Light mode |
+|---|---|
+| <img src="docs/screenshots/dark.png" width="420"> | <img src="docs/screenshots/light.png" width="420"> |
+
+| Menus | Dialogs |
+|---|---|
+| <img src="docs/screenshots/menu.png" width="420"> | <img src="docs/screenshots/preferences.png" width="420"> |
+
+Before (official Windows build):
+
+<img src="docs/screenshots/before.png" width="420">
+
+### What's different
+
+- Windows 11 (Fluent) styling: Segoe UI font, rounded controls, Windows 11 colors for buttons, text boxes, menus, lists, check boxes, sliders and tooltips.
+- Follows the Windows light/dark app mode and your accent color, and switches live when you change them in Settings.
+- Dark or light title bar to match.
+- Windows Calculator-style keypad: separate rounded keys, lighter digit keys and an accent-colored "=" key.
+- Preferences → Theme → "Adwaita" (then restart) brings back the original look.
+
+### How it works
+
+- `data/theme/` holds a GTK theme named `Windows11` (Adwaita restyled with WinUI 3 colors). It is compiled into the program and selected on Windows when the default theme is in use.
+- `src/colorscheme.cc` reads the app mode and accent color from the Windows settings, sets the matching title bars, and listens for changes.
+- `src/keypad.cc` marks the "=" and digit keys for the theme.
+
+All Windows-specific code is under `#ifdef _WIN32`, so Linux and macOS builds are unaffected.
+
+### Building on Windows
+
+In an MSYS2 UCRT64 shell:
+
+```sh
+pacman -S --needed intltool mingw-w64-ucrt-x86_64-{cc,autotools,pkgconf,gettext-tools,python,gtk3,libqalculate,nsis}
+./autogen.sh
+./configure --prefix=/ucrt64 --build=x86_64-w64-mingw32 --host=x86_64-w64-mingw32 --target=x86_64-w64-mingw32
+make -j8 && make install
+sh windows/package.sh    # standalone folder + installer in windows/dist
+```
+
+If the checkout is in a deep folder, run `OUT=/tmp/qw11 sh windows/package.sh` instead (the installer builder cannot read paths longer than 260 characters).
+
+---
+
+*The original README follows.*
+
 # Qalculate! GTK UI
 
 <a href="https://github.com/Qalculate/qalculate-gtk/raw/master/data/qalculate-gtk-appdata-1.png"><img src="https://github.com/Qalculate/qalculate-gtk/raw/master/data/qalculate-gtk-appdata-1.png" width="510"></a>
