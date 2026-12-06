@@ -94,7 +94,7 @@ endif
 if PLATFORM_WIN32
 qalculate_gtk_LDADD += winicon.o -ldwmapi
 qalculate_gtk_DEPENDENCIES = winicon.o
-winicon.o : $(srcdir)/winicon.rc $(top_srcdir)/data/icons/qalculate.ico
+winicon.o : $(srcdir)/winicon.rc $(top_srcdir)/data/icons/qalculate-windows.ico
 	windres -I$(top_srcdir)/data/icons -o $@ $(srcdir)/winicon.rc
 endif
 

@@ -9,8 +9,8 @@ RequestExecutionLevel user
 SetCompressor /SOLID lzma
 
 !define UNINST_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\Qalculate-Win11"
-!define MUI_ICON "data\icons\qalculate.ico"
-!define MUI_UNICON "data\icons\qalculate.ico"
+!define MUI_ICON "data\icons\qalculate-windows.ico"
+!define MUI_UNICON "data\icons\qalculate-windows.ico"
 
 !insertmacro MUI_PAGE_LICENSE "COPYING"
 !insertmacro MUI_PAGE_DIRECTORY
