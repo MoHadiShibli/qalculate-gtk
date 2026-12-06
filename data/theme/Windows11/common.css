@@ -45,7 +45,7 @@ frame > border, .frame, frame > border:backdrop, .frame:backdrop {
 	border-color: @w11_divider;
 }
 
-/* Selection: text uses the accent color; list rows a tint of it */
+/* Selection uses the Windows highlight color, not the accent color; list rows a tint of it */
 
 label selection, entry selection, spinbutton:not(.vertical) selection,
 .view text selection, textview text selection,
@@ -53,13 +53,13 @@ label selection, entry selection, spinbutton:not(.vertical) selection,
 label:selected, .view:selected, .view:selected:focus, iconview:selected, iconview:selected:focus,
 .view text:selected, textview text:selected, .view text:selected:focus, textview text:selected:focus,
 row:selected {
-	color: @w11_accent_fg;
-	background-color: @w11_accent;
+	color: @w11_selection_fg;
+	background-color: @w11_selection;
 }
 
 treeview.view:selected, treeview.view:selected:focus, treeview.view:selected:backdrop {
 	color: @w11_text;
-	background-color: alpha(@w11_accent, 0.3);
+	background-color: alpha(@w11_selection, 0.3);
 	border-left-color: transparent;
 	border-top-color: transparent;
 }
