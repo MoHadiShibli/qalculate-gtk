@@ -2,7 +2,8 @@
  * Windows11: Windows 11 (Fluent) look for Qalculate! on Windows, dark variant.
  * Adwaita dark restyled by common.css. Colors are WinUI 3 theme resources
  * flattened to opaque values on the window background.
- * w11_accent is replaced at runtime by the Windows accent color (colorscheme.cc).
+ * w11_accent, w11_selection and w11_selection_fg are replaced at runtime by the
+ * Windows accent and highlight colors (colorscheme.cc).
  */
 @import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained-dark.css");
 @import url("resource:///org/gtk/libgtk/theme/Windows11/common.css");
@@ -38,13 +39,15 @@
 @define-color w11_focus #ffffff;
 @define-color w11_accent #60cdff;
 @define-color w11_accent_fg #000000;
+@define-color w11_selection #0078d7;
+@define-color w11_selection_fg #ffffff;
 
 @define-color theme_fg_color @w11_text;
 @define-color theme_text_color @w11_text;
 @define-color theme_bg_color @w11_bg;
 @define-color theme_base_color @w11_layer;
-@define-color theme_selected_bg_color @w11_accent;
-@define-color theme_selected_fg_color @w11_accent_fg;
+@define-color theme_selected_bg_color @w11_selection;
+@define-color theme_selected_fg_color @w11_selection_fg;
 @define-color insensitive_fg_color @w11_text_disabled;
 @define-color insensitive_bg_color @w11_control_disabled;
 @define-color insensitive_base_color @w11_layer;
@@ -52,7 +55,7 @@
 @define-color theme_unfocused_text_color @w11_text;
 @define-color theme_unfocused_bg_color @w11_bg;
 @define-color theme_unfocused_base_color @w11_layer;
-@define-color theme_unfocused_selected_bg_color @w11_accent;
-@define-color theme_unfocused_selected_fg_color @w11_accent_fg;
+@define-color theme_unfocused_selected_bg_color @w11_selection;
+@define-color theme_unfocused_selected_fg_color @w11_selection_fg;
 @define-color borders @w11_stroke;
 @define-color unfocused_borders @w11_stroke;

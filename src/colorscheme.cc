@@ -54,22 +54,26 @@ static bool windows_apps_use_dark() {
 	return v == 0;
 }
 
+// Accent color and text selection colors of the theme, from the Windows settings.
 // AccentPalette holds 8 RGBA shades of the accent color, lightest first. Windows 11 apps
 // use SystemAccentColorLight2 (index 1) on dark backgrounds and SystemAccentColorDark1 (index 4) on light ones.
+// Text selection uses the system highlight colors, not the accent color.
 static void update_accent(bool dark) {
 	if(!accent_provider) {
 		accent_provider = gtk_css_provider_new();
 		gtk_style_context_add_provider_for_screen(gdk_screen_get_default(), GTK_STYLE_PROVIDER(accent_provider), GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
 	}
+	DWORD hl = GetSysColor(COLOR_HIGHLIGHT), hl_text = GetSysColor(COLOR_HIGHLIGHTTEXT);
+	gchar *css = g_strdup_printf("@define-color w11_selection #%02x%02x%02x;\n@define-color w11_selection_fg #%02x%02x%02x;\n", GetRValue(hl), GetGValue(hl), GetBValue(hl), GetRValue(hl_text), GetGValue(hl_text), GetBValue(hl_text));
 	BYTE p[32];
 	DWORD size = sizeof(p);
-	if(RegGetValueA(HKEY_CURRENT_USER, "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Accent", "AccentPalette", RRF_RT_REG_BINARY, NULL, p, &size) != ERROR_SUCCESS || size < sizeof(p)) {
-		// keep the theme's default accent color
-		gtk_css_provider_load_from_data(accent_provider, "", -1, NULL);
-		return;
+	// without AccentPalette, the theme's default accent color is kept
+	if(RegGetValueA(HKEY_CURRENT_USER, "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Accent", "AccentPalette", RRF_RT_REG_BINARY, NULL, p, &size) == ERROR_SUCCESS && size >= sizeof(p)) {
+		int i = (dark ? 1 : 4) * 4;
+		gchar *css_accent = g_strdup_printf("%s@define-color w11_accent #%02x%02x%02x;", css, p[i], p[i + 1], p[i + 2]);
+		g_free(css);
+		css = css_accent;
 	}
-	int i = (dark ? 1 : 4) * 4;
-	gchar *css = g_strdup_printf("@define-color w11_accent #%02x%02x%02x;", p[i], p[i + 1], p[i + 2]);
 	gtk_css_provider_load_from_data(accent_provider, css, -1, NULL);
 	g_free(css);
 }
@@ -116,10 +120,11 @@ static gboolean on_windows_colors_changed(gpointer) {
 	return FALSE;
 }
 
-// WM_SETTINGCHANGE "ImmersiveColorSet" is sent to every top-level window when the app mode or accent color changes
+// WM_SETTINGCHANGE "ImmersiveColorSet" is sent to every top-level window when the app mode or accent color changes,
+// WM_SYSCOLORCHANGE when the system colors (e.g. the highlight color) change
 static GdkFilterReturn on_message(GdkXEvent *xevent, GdkEvent*, gpointer) {
 	MSG *msg = (MSG*) xevent;
-	if(msg->message == WM_SETTINGCHANGE && msg->lParam && lstrcmpW((LPCWSTR) msg->lParam, L"ImmersiveColorSet") == 0 && !change_pending) {
+	if(((msg->message == WM_SETTINGCHANGE && msg->lParam && lstrcmpW((LPCWSTR) msg->lParam, L"ImmersiveColorSet") == 0) || msg->message == WM_SYSCOLORCHANGE) && !change_pending) {
 		change_pending = true;
 		g_idle_add(on_windows_colors_changed, NULL);
 	}
