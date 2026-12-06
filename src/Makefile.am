@@ -26,7 +26,7 @@ if PLATFORM_WIN32
 qalculate_gtk_LDFLAGS = -mwindows
 endif
 
-ui.c : $(top_srcdir)/data/ui.gresource.xml $(top_srcdir)/data/*.ui $(top_srcdir)/data/theme/*.css
+ui.c : $(top_srcdir)/data/ui.gresource.xml $(top_srcdir)/data/*.ui $(top_srcdir)/data/theme/Windows11/*.css
 	glib-compile-resources --generate-source --target=$@ --sourcedir=$(top_srcdir)/data $(top_srcdir)/data/ui.gresource.xml
 	
 flags.c : $(top_srcdir)/data/flags.gresource.xml $(top_srcdir)/data/flags/*.png

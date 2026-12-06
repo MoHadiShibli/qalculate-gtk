@@ -8961,7 +8961,7 @@ void create_main_window() {
 	mbak_convert.setUndefined();
 
 #ifdef _WIN32
-	// Windows 11 look (embedded theme, data/theme/), unless another theme has been chosen
+	// Windows 11 look (data/theme/Windows11), unless another theme has been chosen
 	if(gtk_theme < 0 && !g_getenv("GTK_THEME")) {
 		gchar *theme_name = NULL;
 		g_object_get(gtk_settings_get_default(), "gtk-theme-name", &theme_name, NULL);
