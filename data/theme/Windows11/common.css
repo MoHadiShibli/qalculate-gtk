@@ -7,11 +7,6 @@
 
 /* Base */
 
-window, tooltip {
-	font-family: "Segoe UI Variable Text", "Segoe UI", sans-serif;
-	font-size: 10.5pt;
-}
-
 .background, .background:backdrop {
 	color: @w11_text;
 	background-color: @w11_bg;
@@ -120,25 +115,24 @@ button:active, button:backdrop:active {
 	box-shadow: none;
 }
 
-/* Checked toggle buttons (Exact, a/b, ...) use the accent color, like WinUI ToggleButton */
+/* Checked toggle buttons (Exact, a/b, ...) look pressed in; the accent color is kept for the "=" key */
 button:checked, button:backdrop:checked {
-	color: @w11_accent_fg;
-	border-color: @w11_accent;
-	border-bottom-color: shade(@w11_accent, 0.85);
-	background-color: @w11_accent;
+	color: @w11_text;
+	border-color: @w11_stroke_checked;
+	background-color: @w11_control_checked;
 	background-image: none;
 	box-shadow: none;
 }
 
 button:checked:hover, button:checked:hover:backdrop {
-	color: @w11_accent_fg;
-	border-color: @w11_accent;
-	background-color: alpha(@w11_accent, 0.9);
+	color: @w11_text;
+	border-color: @w11_stroke_checked;
+	background-color: @w11_control_checked_hover;
 }
 
 button:checked:active, button:backdrop:checked:active {
-	color: alpha(@w11_accent_fg, 0.8);
-	background-color: alpha(@w11_accent, 0.8);
+	color: @w11_text_secondary;
+	background-color: @w11_control_checked;
 }
 
 /* An open drop-down (menu button) looks pressed, not selected */
@@ -179,7 +173,7 @@ button.flat:active, button.flat:checked, button.flat:backdrop:active, button.fla
 	background-color: @w11_subtle_pressed;
 }
 
-/* Accent button: "=" on the keypad, default dialog actions */
+/* Accent buttons: the keypad "=" key and default dialog actions */
 button.suggested-action, button.suggested-action:backdrop {
 	color: @w11_accent_fg;
 	border-color: @w11_accent;
@@ -253,6 +247,25 @@ spinbutton:disabled:not(.vertical), entry:disabled, spinbutton:disabled:not(.ver
 	color: @w11_text_disabled;
 	border-color: @w11_stroke;
 	background-color: @w11_control_disabled;
+	box-shadow: none;
+}
+
+/* The +/- buttons of spin boxes have no fill of their own, so that the focus line of the text box shows through */
+spinbutton:not(.vertical) button, spinbutton:not(.vertical) button:backdrop {
+	color: @w11_text_secondary;
+	border-color: transparent;
+	background-color: transparent;
+}
+
+spinbutton:not(.vertical) button:hover {
+	color: @w11_text;
+	border-color: transparent;
+	background-color: @w11_subtle_hover;
+}
+
+spinbutton:not(.vertical) button:active {
+	border-color: transparent;
+	background-color: @w11_subtle_pressed;
 	box-shadow: none;
 }
 
@@ -428,7 +441,6 @@ scale slider, scale slider:backdrop, scale slider:hover {
 	border-color: @w11_stroke;
 	background-color: @w11_control;
 	background-image: none;
-	box-shadow: inset 0 0 0 4px @w11_control, inset 0 0 0 9px @w11_accent;
 }
 
 switch:checked, switch:backdrop:checked {
@@ -437,7 +449,7 @@ switch:checked, switch:backdrop:checked {
 	color: @w11_accent_fg;
 }
 
-/* Notebook tabs (dialog pages): accent marker like WinUI navigation */
+/* Notebook tabs */
 
 notebook > header.top > tabs > tab:checked { box-shadow: inset 0 -3px @w11_accent; }
 notebook > header.bottom > tabs > tab:checked { box-shadow: inset 0 3px @w11_accent; }
