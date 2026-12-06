@@ -1,16 +1,12 @@
-# Qalculate! GTK UI — Windows 11 edition
+# Qalculate! GTK UI (Windows 11 edition)
 
-This fork of [Qalculate! GTK UI](https://github.com/Qalculate/qalculate-gtk) gives the Windows version a native Windows 11 look while keeping the calculator, its layout and every feature unchanged.
+This fork of [Qalculate! GTK UI](https://github.com/Qalculate/qalculate-gtk) gives the Windows version a Windows 11 look. The calculator, its layout and its features are unchanged.
 
-**[Download the installer](https://github.com/MoHadiShibli/qalculate-gtk/releases/latest)** (per-user install, no admin rights needed).
+**[Download the installer](https://github.com/MoHadiShibli/qalculate-gtk/releases/latest)** (installs for the current user, no administrator rights needed).
 
-| Dark mode | Light mode |
+| Main window | Preferences |
 |---|---|
-| <img src="docs/screenshots/dark.png" width="420"> | <img src="docs/screenshots/light.png" width="420"> |
-
-| Menus | Dialogs |
-|---|---|
-| <img src="docs/screenshots/menu.png" width="420"> | <img src="docs/screenshots/preferences.png" width="420"> |
+| <img src="docs/screenshots/dark.png" width="420"> | <img src="docs/screenshots/preferences.png" width="420"> |
 
 Before (official Windows build):
 
@@ -18,19 +14,21 @@ Before (official Windows build):
 
 ### What's different
 
-- Windows 11 (Fluent) styling: Segoe UI font, rounded controls, Windows 11 colors for buttons, text boxes, menus, lists, check boxes, sliders and tooltips.
-- Follows the Windows light/dark app mode and your accent color, and switches live when you change them in Settings.
+- A theme in the style of Windows 11: rounded controls and Windows 11 colours for windows, buttons, text boxes, menus, lists, check boxes, sliders and tooltips.
+- Follows the light/dark app mode and accent colour set in Windows, and updates when they are changed.
 - Dark or light title bar to match.
-- Windows Calculator-style keypad: separate rounded keys, lighter digit keys and an accent-colored "=" key.
-- Preferences → Theme → "Adwaita" (then restart) brings back the original look.
+- Keypad in the style of the Windows calculator: separate keys, lighter digit keys and an accent-coloured equals key. Toggled buttons look pressed in.
+- Preferences > Theme > "Adwaita" (followed by a restart) brings back the original look.
+
+The theme and the Windows integration are also proposed upstream in [Qalculate/qalculate-gtk#741](https://github.com/Qalculate/qalculate-gtk/pull/741).
 
 ### How it works
 
-- `data/theme/` holds a GTK theme named `Windows11` (Adwaita restyled with WinUI 3 colors). It is compiled into the program and selected on Windows when the default theme is in use.
-- `src/colorscheme.cc` reads the app mode and accent color from the Windows settings, sets the matching title bars, and listens for changes.
-- `src/keypad.cc` marks the "=" and digit keys for the theme.
+- `data/theme/Windows11` is a GTK theme based on Adwaita, using the colours of Windows 11. It is compiled into the program and used on Windows when the default theme is selected.
+- `src/colorscheme.cc` reads the app mode and accent colour from the Windows settings, sets matching title bars, and updates when the settings change.
+- `src/keypad.cc` marks the equals and digit keys for the theme.
 
-All Windows-specific code is under `#ifdef _WIN32`, so Linux and macOS builds are unaffected.
+All Windows-specific code is inside `#ifdef _WIN32`, so Linux and macOS builds are not affected.
 
 ### Building on Windows
 
