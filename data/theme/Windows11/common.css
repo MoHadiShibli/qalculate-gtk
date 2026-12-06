@@ -2,10 +2,15 @@
  * Windows11 theme rules shared by gtk.css (light) and gtk-dark.css (dark).
  * Loaded after Adwaita: selectors repeat Adwaita's (including :backdrop, since
  * Windows 11 does not dim inactive windows) so that they win at equal specificity.
- * Sizes and paddings are left to Adwaita to keep Qalculate's layout.
+ * Widget sizes and paddings are left to Adwaita to keep Qalculate's layout.
  */
 
 /* Base */
+
+/* Windows 11 text size (the default system font size is 9 pt) */
+window, dialog, tooltip {
+	font-size: 14px;
+}
 
 .background, .background:backdrop {
 	color: @w11_text;
@@ -115,24 +120,25 @@ button:active, button:backdrop:active {
 	box-shadow: none;
 }
 
-/* Checked toggle buttons (Exact, a/b, ...) look pressed in; the accent color is kept for the "=" key */
+/* Checked toggle buttons (Exact, a/b, ...) use the accent color, like WinUI ToggleButton */
 button:checked, button:backdrop:checked {
-	color: @w11_text;
-	border-color: @w11_stroke_checked;
-	background-color: @w11_control_checked;
+	color: @w11_accent_fg;
+	border-color: @w11_accent;
+	border-bottom-color: shade(@w11_accent, 0.85);
+	background-color: @w11_accent;
 	background-image: none;
 	box-shadow: none;
 }
 
 button:checked:hover, button:checked:hover:backdrop {
-	color: @w11_text;
-	border-color: @w11_stroke_checked;
-	background-color: @w11_control_checked_hover;
+	color: @w11_accent_fg;
+	border-color: @w11_accent;
+	background-color: alpha(@w11_accent, 0.9);
 }
 
 button:checked:active, button:backdrop:checked:active {
-	color: @w11_text_secondary;
-	background-color: @w11_control_checked;
+	color: alpha(@w11_accent_fg, 0.8);
+	background-color: alpha(@w11_accent, 0.8);
 }
 
 /* An open drop-down (menu button) looks pressed, not selected */
@@ -173,7 +179,7 @@ button.flat:active, button.flat:checked, button.flat:backdrop:active, button.fla
 	background-color: @w11_subtle_pressed;
 }
 
-/* Accent buttons: the keypad "=" key and default dialog actions */
+/* Accent buttons (default dialog actions) */
 button.suggested-action, button.suggested-action:backdrop {
 	color: @w11_accent_fg;
 	border-color: @w11_accent;
@@ -267,6 +273,17 @@ spinbutton:not(.vertical) button:active {
 	border-color: transparent;
 	background-color: @w11_subtle_pressed;
 	box-shadow: none;
+}
+
+/* Combo boxes with an entry: the line under the entry continues under the button */
+combobox > box.linked > entry.combo + button.combo, combobox > box.linked > entry.combo + button.combo:backdrop {
+	border-bottom-color: @w11_field_bottom;
+}
+
+combobox > box.linked > entry.combo:focus + button.combo, combobox > box.linked > entry.combo:focus + button.combo:backdrop {
+	border-left-color: @w11_stroke;
+	border-bottom-color: @w11_accent;
+	box-shadow: inset 0 -1px @w11_accent;
 }
 
 /* Menu bar and menus */

@@ -3655,8 +3655,7 @@ void create_keypad() {
 
 
 	if(themestr == "Windows11") {
-		// accent "=" key and lighter digit keys (data/theme/Windows11/common.css)
-		gtk_style_context_add_class(gtk_widget_get_style_context(GTK_WIDGET(gtk_builder_get_object(main_builder, "button_equals"))), "suggested-action");
+		// lighter digit keys (data/theme/Windows11/common.css)
 		const char *digit_buttons[] = {"button_zero", "button_one", "button_two", "button_three", "button_four", "button_five", "button_six", "button_seven", "button_eight", "button_nine", "button_dot"};
 		for(size_t i = 0; i < G_N_ELEMENTS(digit_buttons); i++) gtk_style_context_add_class(gtk_widget_get_style_context(GTK_WIDGET(gtk_builder_get_object(main_builder, digit_buttons[i]))), "digit");
 	}

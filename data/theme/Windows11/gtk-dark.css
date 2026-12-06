@@ -17,14 +17,11 @@
 @define-color w11_control_hover #323232;
 @define-color w11_control_pressed #272727;
 @define-color w11_control_disabled #2a2a2a;
-@define-color w11_control_checked #1a1a1a;
-@define-color w11_control_checked_hover #1f1f1f;
 @define-color w11_digit #3b3b3b;
 @define-color w11_digit_hover #363636;
 @define-color w11_digit_pressed #303030;
 @define-color w11_stroke #363636;
 @define-color w11_stroke_bottom #2e2e2e;
-@define-color w11_stroke_checked #3f3f3f;
 @define-color w11_divider #333333;
 @define-color w11_subtle_hover rgba(255, 255, 255, 0.059);
 @define-color w11_subtle_pressed rgba(255, 255, 255, 0.04);
